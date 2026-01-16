@@ -1,0 +1,34 @@
+<div class="sidebar d-flex flex-column">
+    <h3>Admin Panel</h3>
+    <nav class="nav flex-column px-2">
+
+        <a class="nav-link" href="{% url 'admin_dashboard' %}">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+
+        <a class="nav-link" href="{% url 'admin_workers' %}">
+            <i class="bi bi-people-fill"></i> Workers
+        </a>
+
+        <a class="nav-link" href="{% url 'admin_customers' %}">
+            <i class="bi bi-person-fill"></i> Customers
+        </a>
+
+        <a class="nav-link" href="{% url 'admin_services' %}">
+            <i class="bi bi-tools"></i> Services
+        </a>
+
+        <a class="nav-link" href="{% url 'admin_bookings' %}">
+            <i class="bi bi-journal-check"></i> Bookings
+        </a>
+
+        <a class="nav-link" href="{% url 'admin_payments' %}">
+            <i class="bi bi-currency-dollar"></i> Payments
+        </a>
+
+        <a class="nav-link mt-auto" href="{% url 'logout' %}">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+
+    </nav>
+</div>

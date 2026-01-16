@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/customer_dashboard.css' %}">
+
+<div class="container mt-4">
+
+    <h2>Edit Worker Profile</h2>
+
+    <div class="card p-4 shadow-sm">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="full_name" class="form-control" value="{{ worker.user.username }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" value="{{ worker.user.email }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Contact</label>
+                <input type="text" name="contact" class="form-control" value="{{ worker.contact }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                <textarea name="address" class="form-control" rows="3">{{ worker.address }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Profile Picture</label>
+                <input type="file" name="photo" class="form-control">
+            </div>
+
+            <button class="btn btn-success w-100">Save Changes</button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

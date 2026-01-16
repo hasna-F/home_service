@@ -1,0 +1,132 @@
+/* Layout */
+.customer-request .layout {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Sidebar */
+.customer-request .sidebar {
+    width: 220px;
+    background-color: #0d6efd;
+    color: white;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.customer-request .sidebar .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.customer-request .sidebar .menu li {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.customer-request .sidebar .menu li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.customer-request .sidebar .menu li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Main content */
+.customer-request .content {
+    flex: 1;
+    padding: 30px;
+    background-color: #f8f9fa;
+}
+
+/* Topbar */
+.customer-request .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+/* Center form */
+.customer-request .form-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Card containing the form */
+.customer-request .form-wrapper .card {
+    width: 100%;
+    max-width: 600px;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Form elements */
+.customer-request .form-label {
+    font-weight: 500;
+}
+
+.customer-request .form-control {
+    border-radius: 5px;
+    padding: 8px 10px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.customer-request .btn-primary {
+    background-color: #0d6efd;
+    border: none;
+    font-weight: 500;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.customer-request .btn-primary:hover {
+    background-color: #084298;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .customer-request .layout {
+        flex-direction: column;
+    }
+
+    .customer-request .sidebar {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px;
+    }
+
+    .customer-request .sidebar .menu {
+        display: flex;
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    .customer-request .sidebar .menu li {
+        margin: 0;
+    }
+
+    .customer-request .content {
+        padding: 20px;
+    }
+
+    .customer-request .form-wrapper .card {
+        padding: 20px;
+    }
+}

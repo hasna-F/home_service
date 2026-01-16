@@ -1,0 +1,5 @@
+<h2>Payment Successful!</h2>
+<p>Your request for {{ service_request.service.name }} has been submitted.</p>
+<p>Worker: {{ service_request.worker.user.username }}</p>
+<p>Amount Paid: ₹{{ service_request.service.price }}</p>
+<a href="{% url 'customer_dashboard' %}">Go to Dashboard</a>

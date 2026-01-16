@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+
+<body class="admin-dashboard">
+
+<div class="d-flex">
+
+    <!-- Sidebar -->
+    {% include 'admin/sidebar.html' %}
+
+    <!-- Main Content -->
+    <div class="main-content flex-fill p-4">
+
+        <h2 class="mb-4">Admin Dashboard</h2>
+
+        <!-- Summary Cards -->
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 text-center">
+                    <h5>Total Workers</h5>
+                    <h3>{{ total_workers }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 text-center">
+                    <h5>Total Customers</h5>
+                    <h3>{{ total_customers }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 text-center">
+                    <h5>Total Services</h5>
+                    <h3>{{ total_services }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 text-center">
+                    <h5>Total Bookings</h5>
+                    <h3>{{ total_bookings }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3 mt-3">
+                <div class="card shadow-sm p-3 text-center">
+                    <h5>Total Revenue</h5>
+                    <h3>₹{{ total_revenue }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3 mt-3">
+                <div class="card shadow-sm p-3 text-center">
+                    <h5>Pending Worker Payouts</h5>
+                    <h3>₹{{ pending_payouts }}</h3>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+
+{% endblock %}

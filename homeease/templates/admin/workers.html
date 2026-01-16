@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+
+<body class="admin-dashboard">
+
+    <div class="d-flex">
+        {% include 'admin/sidebar.html' %}
+
+        <div class="main-content flex-fill p-4">
+            <h2>Workers Management</h2>
+
+            <table class="table table-striped mt-4">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Profile</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Designation</th>
+                        <th>Approved</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for worker in workers %}
+                    <tr>
+                        <!-- Profile Photo (clickable) -->
+                        <td>
+                            <a href="{% url 'worker_profile' worker.id %}">
+                                {% if worker.photo %}
+                                <img src="{{ worker.photo.url|default:'/media/default-worker.jpg' }}"
+                                    class="worker-photo"
+                                    style="width:50px;height:50px;object-fit:cover;border-radius:50%;">
+                                {% else %}
+                                <img src="{% static 'images/default-worker.jpg' %}" class="worker-photo"
+                                    style="width:50px;height:50px;object-fit:cover;border-radius:50%;">
+                                {% endif %}
+                            </a>
+                        </td>
+
+                        <td>{{ worker.user.username }}</td>
+                        <td>{{ worker.user.email }}</td>
+                        <td>{{ worker.contact }}</td>
+                        <td>{{ worker.designation }}</td>
+                        <td>{{ worker.is_approved }}</td>
+                        <td>
+                            {% if not worker.is_approved %}
+                            <a href="{% url 'approve_worker' worker.id %}" class="btn btn-success btn-sm">Approve</a>
+                            <a href="{% url 'reject_worker' worker.id %}" class="btn btn-danger btn-sm">Reject</a>
+                            {% else %}
+                            <span class="text-success">Approved</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</body>
+
+{% endblock %}

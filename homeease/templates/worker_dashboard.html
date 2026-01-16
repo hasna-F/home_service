@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/worker_dashboard.css' %}">
+ <!-- Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert 
+                            {% if message.tags == 'error' %}alert-danger
+                            {% elif message.tags == 'success' %}alert-success
+                            {% elif message.tags == 'warning' %}alert-warning
+                            {% else %}alert-info
+                            {% endif %} 
+                            alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">HomeEase</h2>
+        <ul class="menu">
+            <li><a href="{% url 'worker_dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'worker_profile' request.user.worker.id %}">My Profile</a></li>
+
+            <li><a href="#requests">Requests</a></li>
+            <li><a href="{% url 'worker_feedbacks' %}">Feedbacks</a></li>
+
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <div class="topbar">
+            <span>Dashboard / Worker View</span>
+            <span class="user-email">{{ request.user.username }}</span>
+        </div>
+
+        <h2 id="requests">Assigned Requests</h2>
+
+        <div class="card">
+
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Service</th>
+                        <th>Description</th>
+                        <th>Address</th>
+                        <th>Contact Number</th>
+                        <th>Preferred Date & Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for r in requests %}
+                    <tr>
+                        <td>{{ r.customer.username }}</td>
+                        <td>{{ r.service.name }}</td>
+                        <td>{{ r.description }}</td>
+                        <td>{{ r.customer_address }}</td>
+                        <td>{{ r.contact }}</td>
+                        <td>{{ r.preferred_date }} {{ r.preferred_time }}</td>
+                        <td>
+                            {% if r.status == "pending" %}
+                                <span class="status-pending">{{ r.status|capfirst }}</span>
+                            {% elif r.status == "accepted" %}
+                                <span class="status-accepted">{{ r.status|capfirst }}</span>
+                            {% elif r.status == "completed" %}
+                                <span class="status-completed">{{ r.status|capfirst }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if r.status == "accepted" %}
+                                <form method="POST" action="{% url 'mark_completed' r.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-complete">Mark Completed</button>
+                                </form>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8">No assigned requests</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

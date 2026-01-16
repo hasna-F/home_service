@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/customer_dashboard.css' %}">
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Worker Profile</h2>
+
+        {% if request.user == worker.user %}
+        <a href="{% url 'worker_edit_profile' %}" class="btn btn-primary">
+            Edit Profile
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="card p-4 shadow-sm">
+
+        <div class="row">
+            <div class="col-md-3 text-center">
+                {% if worker.photo %}
+                <img src="{{ worker.photo.url }}" class="img-fluid mb-3"
+                    style="width:250px;height:250px;object-fit:cover;border-radius:12px;">
+
+                {% else %}
+                <img src="{% static 'images/default-worker.jpg' %}" class="img-fluid rounded-circle mb-3"
+                    style="width:150px;height:150px;object-fit:cover;">
+                {% endif %}
+            </div>
+
+            <div class="col-md-9">
+                <h4>{{ worker.user.username }}</h4>
+                <p><strong>Full Name:</strong> {{ worker.user.username }}</p>
+                <p><strong>Email:</strong> {{ worker.user.email }}</p>
+                <p><strong>Contact:</strong> {{ worker.contact }}</p>
+                <p><strong>Address:</strong> {{ worker.address }}</p>
+                <p><strong>Designation:</strong> {{ worker.designation }}</p>
+                <p><strong>Experience:</strong> {{ worker.experience }} years</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

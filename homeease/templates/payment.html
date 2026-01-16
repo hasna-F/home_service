@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer_dashboard.css' %}">
+
+<div class="customer-dashboard layout">
+    <main class="content">
+        <div class="card p-4" style="max-width: 500px; margin: 50px auto;">
+            <h2>Pay for {{ service_request.service.name }}</h2>
+            
+            <div class="service-card" style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                {% if service_request.service.image %}
+                    <img src="{{ service_request.service.image.url }}" alt="{{ service_request.service.name }}" style="width: 100%; height: auto; border-radius: 5px; margin-bottom: 10px;">
+                {% endif %}
+                <h4>{{ service_request.service.name }}</h4>
+                <p>{{ service_request.service.description|truncatewords:20 }}</p>
+                <p><strong>Price: ₹{{ service_request.service.price }}</strong></p>
+                <p><strong>Selected Worker:</strong> {{ service_request.worker.user.username }}</p>
+            </div>
+
+            <button id="pay-button" class="btn btn-primary w-100">Make Payment</button>
+        </div>
+    </main>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById('pay-button').addEventListener('click', function(e) {
+    e.preventDefault();
+
+    var options = {
+        "key": "{{ RAZORPAY_KEY_ID }}",
+        "amount": "{{ order.amount }}", // in paise
+        "currency": "INR",
+        "name": "HomeEase",
+        "order_id": "{{ order.id }}",
+        "handler": function (response){
+            var form = document.createElement("form");
+            form.method = "POST";
+            form.action = "{% url 'payment_success' %}";
+
+            var csrfInput = document.createElement("input");
+            csrfInput.type = "hidden";
+            csrfInput.name = "csrfmiddlewaretoken";
+            csrfInput.value = "{{ csrf_token }}";
+            form.appendChild(csrfInput);
+
+            var paymentInput = document.createElement("input");
+            paymentInput.type = "hidden";
+            paymentInput.name = "razorpay_payment_id";
+            paymentInput.value = response.razorpay_payment_id;
+            form.appendChild(paymentInput);
+
+            var orderInput = document.createElement("input");
+            orderInput.type = "hidden";
+            orderInput.name = "razorpay_order_id";
+            orderInput.value = response.razorpay_order_id;
+            form.appendChild(orderInput);
+
+            var requestInput = document.createElement("input");
+            requestInput.type = "hidden";
+            requestInput.name = "service_request_id";
+            requestInput.value = "{{ service_request.id }}";
+            form.appendChild(requestInput);
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+    };
+    var rzp = new Razorpay(options);
+    rzp.open();
+});
+</script>
+{% endblock %}

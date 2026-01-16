@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+
+<body class="admin-dashboard">
+
+<div class="d-flex">
+    {% include 'admin/sidebar.html' %}
+
+    <div class="main-content flex-fill p-4">
+        <h2>Bookings Management</h2>
+
+        <table class="table table-striped mt-4">
+            <thead class="table-primary">
+                <tr>
+                    
+                    <th>Customer</th>
+                    <th>Worker</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Request Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    
+                    <td>{{ booking.customer.username }}</td>
+                    <td>{% if booking.worker %}{{ booking.worker.user.username }}{% else %}-{% endif %}</td>
+                    <td>{{ booking.service.name }}</td>
+                    <td>{{ booking.status }}</td>
+                    <td>{{ booking.request_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+{% endblock %}

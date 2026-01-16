@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+
+<body class="admin-dashboard">
+
+<div class="d-flex">
+    {% include 'admin/sidebar.html' %}
+
+    <div class="main-content flex-fill p-4">
+        <h2>Services Management</h2>
+
+        <a href="{% url 'add_service' %}" class="btn btn-primary mb-3">Add Service</a>
+
+        <table class="table table-striped">
+            <thead class="table-primary">
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for service in services %}
+                <tr>
+                    <td>{{ service.name }}</td>
+                    <td>{{ service.description|truncatechars:50 }}</td>
+                    <td>₹{{ service.price }}</td>
+                    <td>
+                        <a href="{% url 'edit_service' service.id %}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{% url 'delete_service' service.id %}" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+{% endblock %}

@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer_dashboard.css' %}">
+ <!-- Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert 
+                            {% if message.tags == 'error' %}alert-danger
+                            {% elif message.tags == 'success' %}alert-success
+                            {% elif message.tags == 'warning' %}alert-warning
+                            {% else %}alert-info
+                            {% endif %} 
+                            alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+<div class="customer-dashboard layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">HomeEase</h2>
+        <ul class="menu">
+            <li><a href="{% url 'customer_dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'services_page' %}">Services</a></li>
+            <li><a href="#requests">My Requests</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <span>Dashboard / Customer View</span>
+            <span class="user-email">{{ request.user.username }}</span>
+        </div>
+
+        <!-- Customer Requests Table -->
+        <h2 id="requests">My Service Requests</h2>
+        <div class="card">
+            <div class="table-responsive">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Worker</th>
+                            <th>Contact</th>
+                            <th>Status</th>
+                            <th>Preferred Date & Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requests %}
+                        <tr>
+                            <td>{{ req.service.name }}</td>
+                            <td>
+                                {% if req.worker %}
+                                    <a href="{% url 'worker_profile' req.worker.id %}">{{ req.worker.user.username }}</a>
+                                {% else %}
+                                    Pending
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if req.worker %}
+                                    {{ req.worker.contact }}<br>{{ req.worker.email }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>{{ req.status|capfirst }}</td>
+                            <td>{{ req.preferred_date }} {{ req.preferred_time }}</td>
+                            <td>
+                                {% if req.status in "pending,accepted" and not req.is_paid %}
+                                 <div class="action-buttons">
+                                    <!-- Cancel Request -->
+                                    <form method="POST" action="{% url 'customer_cancel_request' req.id %}" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger btn-sm">Cancel Request</button>
+                                    </form>
+                                    <!-- Pay Now -->
+                                    <a href="{% url 'pay_service' req.id %}" class="btn btn-primary btn-sm">Pay Now</a>
+                                 </div>
+                                {% elif req.is_paid %}
+                                    <span class="status-paid">Paid</span>
+                                    {% if req.status == 'completed' and not req.rating %}
+                                        <a href="{% url 'give_feedback' req.id %}" class="btn btn-success btn-sm">Give Feedback</a>
+                                    {% endif %}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6">No service requests found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+</div>
+
+<style>
+/* Buttons */
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  
+}
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+}
+.btn-primary:hover {
+    background-color: #0069d9;
+}
+
+.btn-success {
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+}
+.btn-success:hover {
+    background-color: #218838;
+}
+
+/* Paid Status */
+.status-paid {
+    background-color: #28a745;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: inline-block;
+    text-align: center;
+}
+.action-buttons {
+    display: flex;
+    gap: 5px;       /* space between buttons */
+    align-items: center;
+}
+
+.inline-form {
+    display: inline-block; /* keeps form on same line as <a> */
+    margin: 0;             /* remove default margins */
+}
+</style>
+
+{% endblock %}

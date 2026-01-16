@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/customer_dashboard.css' %}">
+
+<div class="customer-dashboard layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">HomeEase</h2>
+        <ul class="menu">
+            <li><a href="{% url 'worker_dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'worker_feedbacks' %}">Feedbacks</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <span>Worker Dashboard / Feedbacks</span>
+            <span class="user-email">{{ request.user.username }}</span>
+        </div>
+
+        <h3 class="section-title">Customer Feedback for Your Services</h3>
+
+        <table class="styled-feedback-table styled-table">
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Feedback</th>
+                    <th>Rating</th>
+                    
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for fb in feedbacks %}
+                <tr>
+                    <td>{{ fb.customer.username }}</td>
+                    <td>{{ fb.service.name }}</td>
+                    <td>{{ fb.feedback }}</td>
+                    <td>⭐ {{ fb.rating }}/5</td>
+                    
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-3">
+                        No feedback received yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </main>
+</div>
+
+{% endblock %}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeEase</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+
+    <style>
+    .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0d6efd !important;
+    }
+
+    .nav-link {
+    font-size: 1.1rem;
+    }
+
+    .btn-register {
+    background-color: #0d6efd;
+    color: white;
+    padding: 6px 18px;
+    border-radius: 5px;
+    }
+
+    .btn-register:hover {
+    background-color: #084298;
+    color: #fff;
+    }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🔵 NAVBAR START -->
+    <nav class="navbar navbar-expand-lg bg-light shadow-sm">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand" href="{% url 'homepage' %}">
+                HomeEase
+            </a>
+
+            <!-- Mobile button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menu items -->
+            <div class="collapse navbar-collapse" id="navMenu">
+
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'homepage' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'services_page' %}">Services</a>
+                    </li>
+                </ul>
+
+                <!-- Right side buttons -->
+                <div class="d-flex">
+
+                    {% if user.is_authenticated %}
+
+                    <!-- Dashboard link dynamically based on user type -->
+                    {% if user.is_staff %}
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-primary me-2">Dashboard</a>
+                    {% elif user.worker %}
+                    <a href="{% url 'worker_dashboard' %}" class="btn btn-outline-primary me-2">Dashboard</a>
+                    {% else %}
+                    <a href="{% url 'customer_dashboard' %}" class="btn btn-outline-primary me-2">Dashboard</a>
+                    {% endif %}
+                    <!-- ⭐ ANY LOGGED-IN USER (ADMIN / WORKER / CUSTOMER) -->
+                    <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+
+                    {% else %}
+                    <!-- ⭐ ONLY WHEN LOGGED OUT -->
+
+                    <!-- REGISTER button -->
+                    <div class="dropdown me-3">
+                        <button class="btn btn-register dropdown-toggle" data-bs-toggle="dropdown">
+                            Register
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{% url 'customer_register' %}">Register as Customer</a>
+                            </li>
+                            <li><a class="dropdown-item" href="{% url 'worker_register' %}">Register as Worker</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- LOGIN dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                            Login
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+
+                            <li>
+                                <a class="dropdown-item" href="{% url 'admin_dashboard' %}">Login as Admin</a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="{% url 'customer_login' %}">
+                                    Login as Customer
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="{% url 'worker_login' %}">
+                                    Login as Worker
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- 🔵 NAVBAR END -->
+
+    {% block content %}
+    {% endblock %}
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

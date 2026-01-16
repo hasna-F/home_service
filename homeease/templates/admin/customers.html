@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+
+<body class="admin-dashboard">
+
+<div class="d-flex">
+    {% include 'admin/sidebar.html' %}
+
+    <div class="main-content flex-fill p-4">
+        <h2>Customers Management</h2>
+
+        <table class="table table-striped mt-4">
+            <thead class="table-primary">
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Date Joined</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.username }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.date_joined }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+{% endblock %}

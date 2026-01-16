@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+
+<body class="admin-dashboard">
+
+<div class="d-flex">
+    {% include 'admin/sidebar.html' %}
+
+    <div class="main-content flex-fill p-4">
+        <h2>Payments</h2>
+
+        <table class="table table-striped mt-4">
+            <thead class="table-primary">
+                <tr>
+                    <th>Customer</th>
+                    <th>Worker</th>
+                    <th>Service</th>
+                    <th>Amount Paid</th>
+                    <th>Worker Share</th>
+                    <th>Worker Paid</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for payment in payments %}
+                <tr>
+                    <td>{{ payment.customer.username }}</td>
+                    <td>{% if payment.worker %}{{ payment.worker.user.username }}{% else %}-{% endif %}</td>
+                    <td>{{ payment.service.name }}</td>
+                    <td>₹{{ payment.service.price }}</td>
+                    <td>₹{{ payment.worker_amount }}</td>
+                    <td>{{ payment.worker_paid }}</td>
+                    <td>
+                        {% if not payment.worker_paid %}
+                        <a href="{% url 'mark_worker_paid' payment.id %}" class="btn btn-success btn-sm">Mark Paid</a>
+                        {% else %}
+                        <span class="text-success">Paid</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+{% endblock %}

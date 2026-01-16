@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer_request.css' %}">
+ <!-- Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert 
+                            {% if message.tags == 'error' %}alert-danger
+                            {% elif message.tags == 'success' %}alert-success
+                            {% elif message.tags == 'warning' %}alert-warning
+                            {% else %}alert-info
+                            {% endif %} 
+                            alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+<div class="customer-request">
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">HomeEase</h2>
+            <ul class="menu">
+                <li><a href="{% url 'customer_dashboard' %}">Dashboard</a></li>
+                <li><a href="#request-form">Request Service</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <!-- Topbar -->
+            <div class="topbar">
+                <span>Dashboard / Request Service</span>
+                <span class="user-email">{{ request.user.username }}</span>
+            </div>
+
+            <div class="form-wrapper">
+                <div class="card">
+                    <h2 id="request-form">Request Service: {{ service.name }}</h2>
+                    <form method="POST">{% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Select Worker</label>
+                            <select class="form-control" name="worker" required>
+                                <option value="" disabled selected>Choose a worker</option>
+                                {% for worker in workers %}
+                                    <option value="{{ worker.id }}">{{ worker.user.username }} - {{ worker.designation }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Service Description</label>
+                            <textarea class="form-control" name="description" rows="4" placeholder="Details about the service"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Your Address</label>
+                            <input type="text" name="customer_address" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contact Number</label>
+                            <input type="text" name="contact" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" name="preferred_date" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Time</label>
+                            <input type="time" name="preferred_time" class="form-control">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Submit Request & Pay</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+{% endblock %}

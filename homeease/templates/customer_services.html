@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer_services.css' %}">
+<!-- Messages -->
+{% if messages %}
+{% for message in messages %}
+<div class="alert 
+                            {% if message.tags == 'error' %}alert-danger
+                            {% elif message.tags == 'success' %}alert-success
+                            {% elif message.tags == 'warning' %}alert-warning
+                            {% else %}alert-info
+                            {% endif %} 
+                            alert-dismissible fade show" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="customer-services layout">
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <span>Dashboard / Available Services</span>
+            <span class="user-email">{{ request.user.username }}</span>
+        </div>
+
+        <h2>Available Services</h2>
+
+        <div class="cards-container">
+            {% for service in services %}
+            <div class="card">
+                {% if service.image %}
+                <img src="{{ service.image.url }}" class="card-img" alt="{{ service.name }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ service.name }}</h5>
+                    <p class="card-text">{{ service.description|truncatewords:20 }}</p>
+
+                    <!-- Price -->
+                    <p class="card-text fw-bold">Price: ₹{{ service.price }}</p>
+
+                    {% if not request.user.is_staff %}
+                    {% if request.user.worker %}
+                    {# This user is a worker → no button #}
+                    {% else %}
+                    <a href="{% url 'request_service' service.id %}" class="btn btn-primary w-100">Book Now</a>
+                    {% endif %}
+                    {% endif %}
+
+                </div>
+
+            </div>
+            {% empty %}
+            <div class="alert alert-warning" role="alert">
+                No services available at the moment.
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</div>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="feedback-wrapper">
+    <div class="feedback-box">
+        <h3 class="title">Give Feedback</h3>
+        <p class="subtitle">Your review helps us improve our services.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Rating -->
+            <div class="form-group">
+                <label>Rating</label>
+                <select name="rating" class="form-input">
+                    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ Very Good</option>
+                    <option value="3">⭐⭐⭐ Good</option>
+                    <option value="2">⭐⭐ Fair</option>
+                    <option value="1">⭐ Poor</option>
+                </select>
+            </div>
+
+            <!-- Feedback -->
+            <div class="form-group">
+                <label>Write your feedback</label>
+                <textarea
+                    name="feedback"
+                    class="form-input textarea"
+                    placeholder="Describe your experience..."
+                    required></textarea>
+            </div>
+
+            <button class="submit-btn" type="submit">Submit Feedback</button>
+        </form>
+    </div>
+</div>
+<style>
+    /* Center Wrapper */
+.feedback-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    padding-top: 20px;
+}
+
+/* Card Box */
+.feedback-box {
+    width: 100%;
+    max-width: 550px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid #f1f1f1;
+}
+
+/* Title */
+.feedback-box .title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.feedback-box .subtitle {
+    font-size: 0.95rem;
+    color: #6f6f6f;
+    margin-bottom: 25px;
+}
+
+/* Form Group */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+/* Inputs */
+.form-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #fafafa;
+    transition: border 0.2s ease;
+}
+
+.form-input:focus {
+    border-color: #4e73df;
+    background: #fff;
+    outline: none;
+}
+
+/* Textarea */
+.textarea {
+    height: 130px;
+    resize: none;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    background: #4e73df;
+    border: none;
+    color: #fff;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.submit-btn:hover {
+    background: #3b5bcc;
+}
+
+</style>
+{% endblock %}
